@@ -67,7 +67,7 @@ Added to Cart, Updated Cart and Started Checkout each include a `CheckoutURL` pr
 
 Klaviyo Connect sends each event and profile update from a Craft queue job. The shopper's request does not wait for Klaviyo. Klaviyo receives the data when Craft's queue runs. Klaviyo Connect queues Placed Order to send 10 seconds after the order is completed.
 
-If Klaviyo limits the request rate, has an outage, or the connection drops, the job tries again, up to five attempts in all. Other errors fail without another attempt. When the last attempt fails, **Connection** under **Klaviyo Account** shows the error Klaviyo returned and its date.
+If Klaviyo limits the request rate, has an outage, or the connection drops, the job tries again, up to five attempts in all. An attempt that runs longer than 60 seconds also gets another try. Other errors fail without another attempt. When the last attempt fails with an error, **Connection** under **Klaviyo Account** shows the error and its date.
 
 Klaviyo records one event per ID, and a retried job sends the same ID as the first attempt. A retry does not create a second event. See [event attributes](../reference/event-properties.md#event-attributes).
 

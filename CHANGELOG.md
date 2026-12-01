@@ -1,5 +1,11 @@
 # Release Notes for Klaviyo Connect
 
+## 7.5.1 - 2026-12-01
+
+### Fixed
+
+- Fixed an error that occurred when retrying a Klaviyo send after a rate limit, outage or timeout.
+
 ## 7.5.0 - 2026-11-07
 
 ### Added

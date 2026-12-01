@@ -64,10 +64,15 @@ class SendToKlaviyo extends BaseJob implements RetryableJobInterface
 	}
 
 	/**
-	 * @param Throwable $error
+	 * @param Throwable|null $error null when checked before a retry runs
 	 */
 	public function canRetry($attempt, $error): bool
 	{
+		// Check only the attempt count before a retry runs, since no error exists yet
+		if ($error === null) {
+			return $attempt < 5;
+		}
+
 		// Retry rate limits, Klaviyo outages and dropped connections; other errors fail the same way again
 		if ($error instanceof ApiException && $attempt < 5 && in_array($error->getCode(), [0, 429, 500, 502, 503, 504, 524], true)) {
 			return true;
